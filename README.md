@@ -181,7 +181,7 @@ Kaizhong Zhang and Dennis Shasha.
 [srcml]: http://www.srcml.org/
 [qt5]: https://www.qt.io/
 [libgit2]: https://libgit2.org/
-[curses]: https://en.wikipedia.org/wiki/Curses_(programming_library)
+[curses]: https://pubs.opengroup.org/onlinepubs/007908799/xcurses/curses.h.html
 [pandoc]: https://pandoc.org/
 
 [dtl]: https://github.com/cubicdaiya/dtl
