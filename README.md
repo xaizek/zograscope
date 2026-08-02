@@ -21,8 +21,8 @@ git clone --recursive https://github.com/xaizek/zograscope.git
 
 ## Name ##
 
-"A zograscope is an optical device for enhancing the sense of depth perception
-from a flat picture." ([wiki][wiki-zograscope])
+The word means a device for magnifying pictures that enhanced their sense of
+depth ([see][zograscope]).
 
 ## Description ##
 
@@ -172,7 +172,7 @@ problems][ted].
 Kaizhong Zhang and Dennis Shasha.
 1989.
 
-[wiki-zograscope]: https://en.wikipedia.org/wiki/Zograscope
+[zograscope]: https://www.worldwidewords.org/ww-zog1.html
 
 [make]: https://www.gnu.org/software/make/
 [flex]: https://github.com/westes/flex
