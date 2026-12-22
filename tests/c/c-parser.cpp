@@ -619,6 +619,18 @@ TEST_CASE("Memory not exhausted", "[parser]")
     CHECK(cIsParsed(str));
 }
 
+TEST_CASE("Static assert is parsed", "[parser]")
+{
+    CHECK(cIsParsed(R"(_Static_assert(2 + 2 == 4, "All is lost...");)"));
+}
+
+TEST_CASE("Compound literal is parsed", "[parser]")
+{
+    CHECK(cIsParsed("struct s v = (struct s){ 0 };"));
+    CHECK(cIsParsed("struct s v = (struct s){ .field = value };"));
+    CHECK(cIsParsed("struct s v = (struct s){ .f1 = 1, .f2 = 2, };"));
+}
+
 static int
 countNodes(const Node &root)
 {
