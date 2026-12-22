@@ -70,6 +70,10 @@ void make_error(MAKE_LTYPE *loc, void *scanner, TreeBuilder *tb,
 %parse-param {TreeBuilder *tb} {MakeParseData *pd}
 %locations
 
+/* To not let introduction or resolution of conflicts go unnoticed. */
+%expect 3
+%expect-rr 1
+
 %union {
     Text text;
     PNode *node;

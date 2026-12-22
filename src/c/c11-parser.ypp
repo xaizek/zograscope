@@ -143,6 +143,10 @@ void c11_error(C11_LTYPE *loc, void *scanner, TreeBuilder *tb, C11ParseData *pd,
 /* %define lr.type ielr */
 %locations
 
+/* To not let introduction or resolution of conflicts go unnoticed. */
+%expect 21
+%expect-rr 29
+
 %union {
     Text text;
     PNode *node;
