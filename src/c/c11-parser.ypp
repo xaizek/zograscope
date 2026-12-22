@@ -1460,6 +1460,11 @@ static_assert_declaration
                          tb->addNode($3, @3), tb->addNode($4, @4),
                          tb->addNode($5, @5), tb->addNode($6, @6),
                          tb->addNode($7, @7) }); }
+    /* This is an extension in C11 (in standard since C23). */
+    | _STATIC_ASSERT '(' constant_expression ')' ';'
+    { $$ = tb->addNode({ tb->addNode($1, @1), tb->addNode($2, @2),
+                         tb->addNode($3, @3), tb->addNode($4, @4),
+                         tb->addNode($5, @5) }); }
     ;
 
 /* A.2.3 Statements */

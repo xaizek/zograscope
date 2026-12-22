@@ -624,6 +624,12 @@ TEST_CASE("Static assert is parsed", "[parser]")
     CHECK(cIsParsed(R"(_Static_assert(2 + 2 == 4, "All is lost...");)"));
 }
 
+TEST_CASE("Message in static assert is optional", "[parser][extensions]")
+{
+    // An extension in C11 (in standard since C23).
+    CHECK(cIsParsed(R"(_Static_assert(2 + 2 == 4);)"));
+}
+
 TEST_CASE("Compound literal is parsed", "[parser]")
 {
     CHECK(cIsParsed("struct s v = (struct s){ 0 };"));
