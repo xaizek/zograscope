@@ -637,6 +637,12 @@ TEST_CASE("Compound literal is parsed", "[parser]")
     CHECK(cIsParsed("struct s v = (struct s){ .f1 = 1, .f2 = 2, };"));
 }
 
+TEST_CASE("Compound literal with an empty initalizer", "[parser][extensions]")
+{
+    // A GNU extension.
+    CHECK(cIsParsed("struct s v = (struct s){ };"));
+}
+
 static int
 countNodes(const Node &root)
 {

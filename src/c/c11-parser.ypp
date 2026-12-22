@@ -327,6 +327,11 @@ postfix_expression
     { $$ = tb->addNode({ tb->addNode($1, @1), tb->addNode($2, @2),
                          tb->addNode($3, @3), tb->addNode($4, @4),
                          tb->addNode($5, @5), tb->addNode($6, @6) }); }
+    /* This is an extension to allow {} initializer for a compound literal. */
+    | '(' type_name ')' '{' '}'
+    { $$ = tb->addNode({ tb->addNode($1, @1), tb->addNode($2, @2),
+                         tb->addNode($3, @3), tb->addNode($4, @4),
+                         tb->addNode($5, @5) }); }
     | asm_directive
     { $$ = $1; }
     ;
