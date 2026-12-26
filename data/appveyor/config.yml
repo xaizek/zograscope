@@ -16,7 +16,7 @@ environment:
     - BUILDENV: macos
       CC: ccache clang
       CXX: ccache clang++
-      APPVEYOR_BUILD_WORKER_IMAGE: macos-sonoma
+      APPVEYOR_BUILD_WORKER_IMAGE: macos-sequoia
 
 cache:
   - $HOME/.ccache
