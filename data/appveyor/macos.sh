@@ -6,6 +6,8 @@ set -xe
 export PATH="/usr/local/opt/bison/bin:$PATH"
 
 brew tap srcml/srcml
+brew trust srcml/srcml
+
 brew install bison boost ccache srcml
 
 echo 'HAVE_LIBSRCML := yes' > config.mk
