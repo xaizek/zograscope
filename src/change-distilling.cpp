@@ -57,6 +57,12 @@ public:
     NodeRange(subtree_t, const std::vector<Node *> &po, const Node *n)
         : from(leftmostChild(n)), to(n->poID + 1), po(&po)
     {
+        if (n->satellite) {
+            // Satellites have `poID == -1`, which can result in out-of-bounds
+            // array accesses.  Prevent it from happening here, in the
+            // constructor.
+            this->po = nullptr;
+        }
     }
 
     // Constructs range from all descendants of the node, but not including the
@@ -64,6 +70,12 @@ public:
     NodeRange(descendants_t, const std::vector<Node *> &po, const Node *n)
         : from(leftmostChild(n)), to(n->poID), po(&po)
     {
+        if (n->satellite) {
+            // Satellites have `poID == -1`, which can result in out-of-bounds
+            // array accesses.  Prevent it from happening here, in the
+            // constructor.
+            this->po = nullptr;
+        }
     }
 
     // List of nodes must be an lvalue.
